@@ -21,6 +21,25 @@ public class BonusServiceTest {
         long expected = 50;
         long actual = service.calculate(5000, false);
         //System.out.println(expected + " == ? == " + actual);
-    Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testUnregisteredMinusLimit() {
+        BonusService service = new BonusService();
+        long expected = -50;
+        long actual = service.calculate(-5000, false);
+        //System.out.println(expected + " == ? == " + actual);
+        Assertions.assertEquals(expected, actual);
+
+    }
+
+    @Test
+    public void testUnregisteredZeroLimit() {
+        BonusService service = new BonusService();
+        long expected = 0;
+        long actual = service.calculate(0, false);
+        //System.out.println(expected + " == ? == " + actual);
+        Assertions.assertEquals(expected, actual);
     }
 }
